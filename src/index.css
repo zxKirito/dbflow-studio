@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.129 0.042 264.695);
+  --color-foreground: oklch(0.923 0.01 254.304);
+  --color-card: oklch(0.129 0.042 264.695);
+  --color-card-foreground: oklch(0.923 0.01 254.304);
+  --color-popover: oklch(0.129 0.042 264.695);
+  --color-popover-foreground: oklch(0.923 0.01 254.304);
+  --color-primary: oklch(0.985 0.001 106.423);
+  --color-primary-foreground: oklch(0.129 0.042 264.695);
+  --color-secondary: oklch(0.129 0.042 264.695);
+  --color-secondary-foreground: oklch(0.985 0.001 106.423);
+  --color-muted: oklch(0.129 0.042 264.695);
+  --color-muted-foreground: oklch(0.552 0.016 285.938);
+  --color-accent: oklch(0.269 0.022 262.883);
+  --color-accent-foreground: oklch(0.985 0.001 106.423);
+  --color-destructive: oklch(0.396 0.141 25.723);
+  --color-destructive-foreground: oklch(0.985 0.001 106.423);
+  --color-border: oklch(0.269 0.022 262.883);
+  --color-input: oklch(0.269 0.022 262.883);
+  --color-ring: oklch(0.269 0.022 262.883);
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* React Flow Nodes Overrides */
+.react-flow__node-table {
+  @apply rounded-xl border border-white/10 shadow-2xl overflow-hidden min-w-[200px];
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.react-flow__handle {
+  @apply !w-3 !h-3 !border-2 !border-background !bg-primary;
+}
