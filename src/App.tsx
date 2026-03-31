@@ -1,5 +1,12 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { Connection, Edge, Node } from 'reactflow';
+
+declare global {
+  interface Window {
+    __SAVED_POSITIONS__?: any;
+  }
+}
+
 import ReactFlow, { Background, Controls, MiniMap, useNodesState, useEdgesState, addEdge, Handle, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
 import Editor, { useMonaco } from '@monaco-editor/react';
@@ -96,9 +103,7 @@ const edgeTypes = {
   smart: SmartEdge,
 };
 
-const initialNodes: Node[] = [];
-const initialEdges: Edge[] = [];
-
+// Default empty states
 const DEFAULT_DBML = `// Welcome to DBFlow Studio
 // Define your tables and relationships using DBML here
 
@@ -110,8 +115,8 @@ const DEFAULT_DBML = `// Welcome to DBFlow Studio
 `;
 
 export default function App() {
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [dbml, setDbml] = useState('');
   const [isSaved, setIsSaved] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -206,7 +211,6 @@ export default function App() {
 
     if (result.nodes) {
       setNodes((currentNodes) => {
-        // @ts-ignore
         const savedPositions = window.__SAVED_POSITIONS__ || {};
         
         return (result.nodes || []).map((newNode: any) => {
@@ -224,9 +228,7 @@ export default function App() {
       setEdges(result.edges || []);
       
       // Clear initial saved positions once applied
-      // @ts-ignore
       if (window.__SAVED_POSITIONS__) {
-         // @ts-ignore
         delete window.__SAVED_POSITIONS__;
       }
     }
